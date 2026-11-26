@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCA Farnham Class Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>UCA Farnham Class Finder</h1>
+        <p>Find your classroom. Explore your campus.</p>
+    </header>
+
+    <main>
+
+        <section class="panel">
+            <h2>Find Your Classroom</h2>
+            <p>Search for a room or classroom.</p>
+
+            <label for="classSearch">Classroom or Room Number</label>
+
+            <input
+                type="text"
+                id="classSearch"
+                placeholder="Search B22, B20, G12 or R03"
+            >
+
+            <label for="startLocation">
+                Select Your Starting Location
+            </label>
+
+            <select id="startLocation">
+                <option value="">Choose your location</option>
+                <option value="main-entrance">Main Entrance</option>
+                <option value="reception">Reception</option>
+                <option value="library">Elaine Thomas Library</option>
+                <option value="refectory">Refectory</option>
+            </select>
+
+            <button onclick="searchClass()">Search Classroom</button>
+
+            <div id="results" aria-live="polite">
+                Your classroom information will appear here.
+            </div>
+        </section>
+
+<div class="route-information">
+  <strong>Campus Walking Directions</strong>
+
+  <p>
+    Select your starting location and
+    destination to explore the campus.
+  </p>
+
+  <p>
+    Walking times are estimates and
+    require verified campus distances.
+  </p>
+</div>
+
+        <section class="panel">
+
+            <div id="navigation" aria-live="polite">
+                <h2>Campus Navigation</h2>
+                <p>Select your starting location and classroom to view directions.</p>
+            </div>
+
+            <div class="voice-buttons">
+                <button onclick="speakDirections()">
+                    🔊 Speak Directions
+                </button>
+
+                <button onclick="stopSpeaking()">
+                    ■ Stop Speaking
+                </button>
+            </div>
+
+        </section>
+
+        <section class="panel" id="campusMap">
+
+            <h2>UCA Farnham Campus Map</h2>
+            <p>Explore the ground floor campus map.</p>
+
+            <p id="mapStatus" aria-live="polite">
+                Search for a classroom to view its location.
+            </p>
+
+            <div class="map-container">
+
+                <img
+                    src="ground-floor-map.png"
+                    alt="UCA Farnham ground floor campus map"
+                    class="campus-image"
+                >
+
+                <svg
+                    id="routeOverlay"
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                >
+                    <polyline
+                        id="navigationPath"
+                        points=""
+                        fill="none"
+                        stroke="#007bff"
+                        stroke-width="0.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+
+                <div id="destinationMarker" class="marker destination">
+                </div>
+
+                <div id="startMarker" class="marker entrance">
+                </div>
+
+            </div>
+
+            <div class="map-legend">
+                <span>🟢 Starting location</span>
+                <span>🔴 Destination</span>
+                <span>🔵 Prototype route</span>
+            </div>
+
+            <a href="campus-map.pdf" target="_blank" rel="noopener">
+                View Full Campus Map
+            </a>
+
+        </section>
+
+        <section class="panel">
+            <h2>About This Project</h2>
+            <p>
+                UCA Class Finder is a student navigation prototype
+                designed to help students find classrooms and
+                navigate the university campus.
+            </p>
+
+            <p class="notice">
+                This is a Career Catalyst Sprint 2 prototype.
+                Room information, map markers and walking routes
+                require verification before official use.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>UCA Class Finder | Career Catalyst Sprint 2</p>
+        <p>Student Navigation Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
